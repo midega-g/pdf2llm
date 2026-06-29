@@ -116,6 +116,7 @@ pdf2llm is a Python CLI tool for extracting PDF content into LLM-ready text file
 2. WHEN the `--verbose` or `-v` flag is provided, THE CLI SHALL display the PDF metadata detected
 3. WHEN the `--verbose` or `-v` flag is provided, THE CLI SHALL display the output file path being written
 4. WHEN neither `--verbose` nor `--quiet` is provided, THE CLI SHALL display only the progress bar and final summary
+5. WHEN extraction completes successfully, THE CLI SHALL display the total token count of the extracted content to stderr, unless `--quiet` is provided
 
 ### Requirement 10: Token-Based Chunking
 

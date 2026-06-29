@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pdf2llm import __version__
 from pdf2llm.bookmarks import resolve_appendix, resolve_chapter, resolve_toc
-from pdf2llm.chunker import chunk_by_tokens
+from pdf2llm.chunker import chunk_by_tokens, estimate_tokens
 from pdf2llm.exceptions import PDF2LLMError
 from pdf2llm.extractor import extract_pages
 from pdf2llm.formatter import format_document, format_metadata_header
@@ -209,6 +209,11 @@ def main() -> int:
         # Format the output
         pages_extracted_str = format_page_range(page_numbers)
         formatted = format_document(result, pages_extracted_str)
+
+        # Estimate and display token count
+        total_tokens = estimate_tokens(formatted)
+        if not args.quiet:
+            print(f"Tokens: {total_tokens:,}", file=sys.stderr)
 
         # Determine output path
         output_path = args.output if args.output else default_output_name(pdf_path)
